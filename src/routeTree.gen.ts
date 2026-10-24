@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CreateDeliveryOrderRouteImport } from './routes/create/delivery-order'
+import { Route as CreateQuotationRouteImport } from './routes/create/quotation'
+import { Route as CreateSalesInvoiceRouteImport } from './routes/create/sales-invoice'
+import { Route as CreateServiceInvoiceRouteImport } from './routes/create/service-invoice'
+import { Route as DocumentsDeliveryOrdersRouteImport } from './routes/documents/delivery-orders'
+import { Route as DocumentsInvoicesRouteImport } from './routes/documents/invoices'
+import { Route as DocumentsQuotationsRouteImport } from './routes/documents/quotations'
+import { Route as DocumentsReceiptsRouteImport } from './routes/documents/receipts'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CreateDeliveryOrderRoute = CreateDeliveryOrderRouteImport.update({
+  id: '/create/delivery-order',
+  path: '/create/delivery-order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateQuotationRoute = CreateQuotationRouteImport.update({
+  id: '/create/quotation',
+  path: '/create/quotation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateSalesInvoiceRoute = CreateSalesInvoiceRouteImport.update({
+  id: '/create/sales-invoice',
+  path: '/create/sales-invoice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateServiceInvoiceRoute = CreateServiceInvoiceRouteImport.update({
+  id: '/create/service-invoice',
+  path: '/create/service-invoice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentsDeliveryOrdersRoute = DocumentsDeliveryOrdersRouteImport.update({
+  id: '/documents/delivery-orders',
+  path: '/documents/delivery-orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentsInvoicesRoute = DocumentsInvoicesRouteImport.update({
+  id: '/documents/invoices',
+  path: '/documents/invoices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentsQuotationsRoute = DocumentsQuotationsRouteImport.update({
+  id: '/documents/quotations',
+  path: '/documents/quotations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentsReceiptsRoute = DocumentsReceiptsRouteImport.update({
+  id: '/documents/receipts',
+  path: '/documents/receipts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/create/delivery-order': typeof CreateDeliveryOrderRoute
+  '/create/quotation': typeof CreateQuotationRoute
+  '/create/sales-invoice': typeof CreateSalesInvoiceRoute
+  '/create/service-invoice': typeof CreateServiceInvoiceRoute
+  '/documents/delivery-orders': typeof DocumentsDeliveryOrdersRoute
+  '/documents/invoices': typeof DocumentsInvoicesRoute
+  '/documents/quotations': typeof DocumentsQuotationsRoute
+  '/documents/receipts': typeof DocumentsReceiptsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/create/delivery-order': typeof CreateDeliveryOrderRoute
+  '/create/quotation': typeof CreateQuotationRoute
+  '/create/sales-invoice': typeof CreateSalesInvoiceRoute
+  '/create/service-invoice': typeof CreateServiceInvoiceRoute
+  '/documents/delivery-orders': typeof DocumentsDeliveryOrdersRoute
+  '/documents/invoices': typeof DocumentsInvoicesRoute
+  '/documents/quotations': typeof DocumentsQuotationsRoute
+  '/documents/receipts': typeof DocumentsReceiptsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/create/delivery-order': typeof CreateDeliveryOrderRoute
+  '/create/quotation': typeof CreateQuotationRoute
+  '/create/sales-invoice': typeof CreateSalesInvoiceRoute
+  '/create/service-invoice': typeof CreateServiceInvoiceRoute
+  '/documents/delivery-orders': typeof DocumentsDeliveryOrdersRoute
+  '/documents/invoices': typeof DocumentsInvoicesRoute
+  '/documents/quotations': typeof DocumentsQuotationsRoute
+  '/documents/receipts': typeof DocumentsReceiptsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/create/delivery-order'
+    | '/create/quotation'
+    | '/create/sales-invoice'
+    | '/create/service-invoice'
+    | '/documents/delivery-orders'
+    | '/documents/invoices'
+    | '/documents/quotations'
+    | '/documents/receipts'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/create/delivery-order'
+    | '/create/quotation'
+    | '/create/sales-invoice'
+    | '/create/service-invoice'
+    | '/documents/delivery-orders'
+    | '/documents/invoices'
+    | '/documents/quotations'
+    | '/documents/receipts'
+  id:
+    | '__root__'
+    | '/'
+    | '/create/delivery-order'
+    | '/create/quotation'
+    | '/create/sales-invoice'
+    | '/create/service-invoice'
+    | '/documents/delivery-orders'
+    | '/documents/invoices'
+    | '/documents/quotations'
+    | '/documents/receipts'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CreateDeliveryOrderRoute: typeof CreateDeliveryOrderRoute
+  CreateQuotationRoute: typeof CreateQuotationRoute
+  CreateSalesInvoiceRoute: typeof CreateSalesInvoiceRoute
+  CreateServiceInvoiceRoute: typeof CreateServiceInvoiceRoute
+  DocumentsDeliveryOrdersRoute: typeof DocumentsDeliveryOrdersRoute
+  DocumentsInvoicesRoute: typeof DocumentsInvoicesRoute
+  DocumentsQuotationsRoute: typeof DocumentsQuotationsRoute
+  DocumentsReceiptsRoute: typeof DocumentsReceiptsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/create/delivery-order': {
+      id: '/create/delivery-order'
+      path: '/create/delivery-order'
+      fullPath: '/create/delivery-order'
+      preLoaderRoute: typeof CreateDeliveryOrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create/quotation': {
+      id: '/create/quotation'
+      path: '/create/quotation'
+      fullPath: '/create/quotation'
+      preLoaderRoute: typeof CreateQuotationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create/sales-invoice': {
+      id: '/create/sales-invoice'
+      path: '/create/sales-invoice'
+      fullPath: '/create/sales-invoice'
+      preLoaderRoute: typeof CreateSalesInvoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create/service-invoice': {
+      id: '/create/service-invoice'
+      path: '/create/service-invoice'
+      fullPath: '/create/service-invoice'
+      preLoaderRoute: typeof CreateServiceInvoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documents/delivery-orders': {
+      id: '/documents/delivery-orders'
+      path: '/documents/delivery-orders'
+      fullPath: '/documents/delivery-orders'
+      preLoaderRoute: typeof DocumentsDeliveryOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documents/invoices': {
+      id: '/documents/invoices'
+      path: '/documents/invoices'
+      fullPath: '/documents/invoices'
+      preLoaderRoute: typeof DocumentsInvoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documents/quotations': {
+      id: '/documents/quotations'
+      path: '/documents/quotations'
+      fullPath: '/documents/quotations'
+      preLoaderRoute: typeof DocumentsQuotationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documents/receipts': {
+      id: '/documents/receipts'
+      path: '/documents/receipts'
+      fullPath: '/documents/receipts'
+      preLoaderRoute: typeof DocumentsReceiptsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CreateDeliveryOrderRoute: CreateDeliveryOrderRoute,
+  CreateQuotationRoute: CreateQuotationRoute,
+  CreateSalesInvoiceRoute: CreateSalesInvoiceRoute,
+  CreateServiceInvoiceRoute: CreateServiceInvoiceRoute,
+  DocumentsDeliveryOrdersRoute: DocumentsDeliveryOrdersRoute,
+  DocumentsInvoicesRoute: DocumentsInvoicesRoute,
+  DocumentsQuotationsRoute: DocumentsQuotationsRoute,
+  DocumentsReceiptsRoute: DocumentsReceiptsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
