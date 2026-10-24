@@ -12,4 +12,8 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    // Pre-bundle up front so Vite never re-optimizes mid-session (that loads a second React copy).
+    optimizeDeps: { include: ["lucide-react", "clsx", "tailwind-merge"] },
+  },
 });
