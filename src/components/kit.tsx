@@ -103,7 +103,7 @@ const tone: Record<string, string> = {
   Draft: "bg-muted text-muted-foreground",
 };
 export function Badge({ children }: { children: DocStatus | string }) {
-  return <span className={cn("inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium", tone[children] ?? "bg-muted text-muted-foreground")}>{children}</span>;
+  return <span className={cn("inline-flex shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium", tone[children] ?? "bg-muted text-muted-foreground")}>{children}</span>;
 }
 
 export function Table({ head, children }: { head: ReactNode[]; children: ReactNode }) {
