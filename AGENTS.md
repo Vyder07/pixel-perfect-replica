@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- UI uses hand-rolled shared components in src/components/kit.tsx and AppShell.tsx; all pages compose them so styling stays consistent.
+- All placeholder data lives in src/lib/data.ts so it can be swapped for Python/SQLite backend API calls in one place.
