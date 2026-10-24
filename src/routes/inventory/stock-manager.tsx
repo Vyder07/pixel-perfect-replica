@@ -20,9 +20,9 @@ function StockManager() {
             className="space-y-4"
             onSubmit={(e) => {
               e.preventDefault();
-              const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+              const f = Object.fromEntries(new FormData(e.currentTarget)) as { item: string; type: string; qty: string; ref: string };
               const p = products.find((x) => x.name === f.item)!;
-              setMoves((m) => [{ date: "2026-10-24", sku: p.sku, item: p.name, type: f.type, qty: +f.qty * (f.type === "Out" ? 1 : 1), ref: f.ref, by: "Sam" }, ...m]);
+              setMoves((m) => [{ date: "2026-10-24", sku: p.sku, item: p.name, type: f.type, qty: +f.qty, ref: f.ref, by: "Sam" }, ...m]);
               e.currentTarget.reset();
             }}
           >

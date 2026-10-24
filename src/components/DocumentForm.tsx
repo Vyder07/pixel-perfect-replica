@@ -19,8 +19,8 @@ export function DocumentForm({ kind }: { kind: DocKind }) {
   const isDO = kind === "delivery";
   const catalog = isService ? services.map((s) => ({ name: s.name, price: s.price })) : products.map((p) => ({ name: p.name, price: p.price }));
   const [lines, setLines] = useState<Line[]>([
-    { desc: catalog[0].name, qty: 1, price: catalog[0].price },
-    { desc: catalog[3].name, qty: isService ? 1 : 2, price: catalog[3].price },
+    { desc: catalog[0]!.name, qty: 1, price: catalog[0]!.price },
+    { desc: catalog[3]!.name, qty: isService ? 1 : 2, price: catalog[3]!.price },
   ]);
   const [discount, setDiscount] = useState(0);
   const sub = lines.reduce((s, l) => s + l.qty * l.price, 0);
@@ -52,7 +52,7 @@ export function DocumentForm({ kind }: { kind: DocKind }) {
             </div>
           </Card>
 
-          <Card title={isService ? "Services & parts" : "Items"} action={<Button size="sm" variant="soft" onClick={() => setLines((l) => [...l, { desc: catalog[1].name, qty: 1, price: catalog[1].price }])}><Plus className="h-3.5 w-3.5" />Add line</Button>}>
+          <Card title={isService ? "Services & parts" : "Items"} action={<Button size="sm" variant="soft" onClick={() => setLines((l) => [...l, { desc: catalog[1]!.name, qty: 1, price: catalog[1]!.price }])}><Plus className="h-3.5 w-3.5" />Add line</Button>}>
             <div className="space-y-2">
               <div className="hidden grid-cols-[1fr_80px_120px_120px_36px] gap-3 px-1 text-xs font-medium text-muted-foreground md:grid">
                 <span>Description</span><span>Qty</span>{!isDO && <><span>Unit price</span><span className="text-right">Amount</span></>}

@@ -12,7 +12,7 @@ function Reports() {
   const max = Math.max(...monthlyRevenue.map((m) => m.v));
   const top = [...customers].sort((a, b) => b.total - a.total).slice(0, 5);
   const cats = Object.entries(products.reduce<Record<string, number>>((a, p) => ({ ...a, [p.category]: (a[p.category] ?? 0) + p.price * (12 - Math.min(p.stock, 11)) }), {})).sort((a, b) => b[1] - a[1]);
-  const catMax = cats[0][1];
+  const catMax = cats[0]?.[1] ?? 1;
 
   return (
     <>
