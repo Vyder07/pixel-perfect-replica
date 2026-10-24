@@ -68,11 +68,11 @@ function makeDocs(prefix: string, base: number): DocRow[] {
   return Array.from({ length: 10 }, (_, i) => ({
     id: `${prefix}-${i}`,
     number: `${prefix}-2026-${String(base - i).padStart(4, "0")}`,
-    customer: names[(i * 3 + base) % names.length],
+    customer: names[(i * 3 + base) % names.length]!,
     date: `2026-10-${String(23 - i * 2 > 0 ? 23 - i * 2 : 1).padStart(2, "0")}`,
     amount: Math.round(((i * 937 + base * 13) % 8800) + 180) + (i % 2 ? 0.5 : 0),
-    status: statuses[prefix][i % 5],
-    type: prefix === "INV" ? (i % 3 === 0 ? "Service" : "Sales") : undefined,
+    status: statuses[prefix]![i % 5]!,
+    ...(prefix === "INV" ? { type: i % 3 === 0 ? "Service" : "Sales" } : {}),
   }));
 }
 

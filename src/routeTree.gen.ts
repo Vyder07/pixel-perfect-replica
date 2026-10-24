@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CustomersRouteImport } from './routes/customers'
+import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as CreateDeliveryOrderRouteImport } from './routes/create/delivery-order'
 import { Route as CreateQuotationRouteImport } from './routes/create/quotation'
 import { Route as CreateSalesInvoiceRouteImport } from './routes/create/sales-invoice'
@@ -18,10 +20,23 @@ import { Route as DocumentsDeliveryOrdersRouteImport } from './routes/documents/
 import { Route as DocumentsInvoicesRouteImport } from './routes/documents/invoices'
 import { Route as DocumentsQuotationsRouteImport } from './routes/documents/quotations'
 import { Route as DocumentsReceiptsRouteImport } from './routes/documents/receipts'
+import { Route as InventoryIndexRouteImport } from './routes/inventory/index'
+import { Route as InventoryStockManagerRouteImport } from './routes/inventory/stock-manager'
+import { Route as SettingsCompanyRouteImport } from './routes/settings/company'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomersRoute = CustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreateDeliveryOrderRoute = CreateDeliveryOrderRouteImport.update({
@@ -64,9 +79,26 @@ const DocumentsReceiptsRoute = DocumentsReceiptsRouteImport.update({
   path: '/documents/receipts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InventoryIndexRoute = InventoryIndexRouteImport.update({
+  id: '/inventory/',
+  path: '/inventory/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventoryStockManagerRoute = InventoryStockManagerRouteImport.update({
+  id: '/inventory/stock-manager',
+  path: '/inventory/stock-manager',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsCompanyRoute = SettingsCompanyRouteImport.update({
+  id: '/settings/company',
+  path: '/settings/company',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/customers': typeof CustomersRoute
+  '/reports': typeof ReportsRoute
   '/create/delivery-order': typeof CreateDeliveryOrderRoute
   '/create/quotation': typeof CreateQuotationRoute
   '/create/sales-invoice': typeof CreateSalesInvoiceRoute
@@ -75,9 +107,14 @@ export interface FileRoutesByFullPath {
   '/documents/invoices': typeof DocumentsInvoicesRoute
   '/documents/quotations': typeof DocumentsQuotationsRoute
   '/documents/receipts': typeof DocumentsReceiptsRoute
+  '/inventory/stock-manager': typeof InventoryStockManagerRoute
+  '/settings/company': typeof SettingsCompanyRoute
+  '/inventory/': typeof InventoryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/customers': typeof CustomersRoute
+  '/reports': typeof ReportsRoute
   '/create/delivery-order': typeof CreateDeliveryOrderRoute
   '/create/quotation': typeof CreateQuotationRoute
   '/create/sales-invoice': typeof CreateSalesInvoiceRoute
@@ -86,10 +123,15 @@ export interface FileRoutesByTo {
   '/documents/invoices': typeof DocumentsInvoicesRoute
   '/documents/quotations': typeof DocumentsQuotationsRoute
   '/documents/receipts': typeof DocumentsReceiptsRoute
+  '/inventory/stock-manager': typeof InventoryStockManagerRoute
+  '/settings/company': typeof SettingsCompanyRoute
+  '/inventory': typeof InventoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/customers': typeof CustomersRoute
+  '/reports': typeof ReportsRoute
   '/create/delivery-order': typeof CreateDeliveryOrderRoute
   '/create/quotation': typeof CreateQuotationRoute
   '/create/sales-invoice': typeof CreateSalesInvoiceRoute
@@ -98,11 +140,16 @@ export interface FileRoutesById {
   '/documents/invoices': typeof DocumentsInvoicesRoute
   '/documents/quotations': typeof DocumentsQuotationsRoute
   '/documents/receipts': typeof DocumentsReceiptsRoute
+  '/inventory/stock-manager': typeof InventoryStockManagerRoute
+  '/settings/company': typeof SettingsCompanyRoute
+  '/inventory/': typeof InventoryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/customers'
+    | '/reports'
     | '/create/delivery-order'
     | '/create/quotation'
     | '/create/sales-invoice'
@@ -111,9 +158,14 @@ export interface FileRouteTypes {
     | '/documents/invoices'
     | '/documents/quotations'
     | '/documents/receipts'
+    | '/inventory/stock-manager'
+    | '/settings/company'
+    | '/inventory/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/customers'
+    | '/reports'
     | '/create/delivery-order'
     | '/create/quotation'
     | '/create/sales-invoice'
@@ -122,9 +174,14 @@ export interface FileRouteTypes {
     | '/documents/invoices'
     | '/documents/quotations'
     | '/documents/receipts'
+    | '/inventory/stock-manager'
+    | '/settings/company'
+    | '/inventory'
   id:
     | '__root__'
     | '/'
+    | '/customers'
+    | '/reports'
     | '/create/delivery-order'
     | '/create/quotation'
     | '/create/sales-invoice'
@@ -133,10 +190,15 @@ export interface FileRouteTypes {
     | '/documents/invoices'
     | '/documents/quotations'
     | '/documents/receipts'
+    | '/inventory/stock-manager'
+    | '/settings/company'
+    | '/inventory/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CustomersRoute: typeof CustomersRoute
+  ReportsRoute: typeof ReportsRoute
   CreateDeliveryOrderRoute: typeof CreateDeliveryOrderRoute
   CreateQuotationRoute: typeof CreateQuotationRoute
   CreateSalesInvoiceRoute: typeof CreateSalesInvoiceRoute
@@ -145,6 +207,9 @@ export interface RootRouteChildren {
   DocumentsInvoicesRoute: typeof DocumentsInvoicesRoute
   DocumentsQuotationsRoute: typeof DocumentsQuotationsRoute
   DocumentsReceiptsRoute: typeof DocumentsReceiptsRoute
+  InventoryStockManagerRoute: typeof InventoryStockManagerRoute
+  SettingsCompanyRoute: typeof SettingsCompanyRoute
+  InventoryIndexRoute: typeof InventoryIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -154,6 +219,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customers': {
+      id: '/customers'
+      path: '/customers'
+      fullPath: '/customers'
+      preLoaderRoute: typeof CustomersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/create/delivery-order': {
@@ -212,11 +291,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocumentsReceiptsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/inventory/': {
+      id: '/inventory/'
+      path: '/inventory'
+      fullPath: '/inventory/'
+      preLoaderRoute: typeof InventoryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory/stock-manager': {
+      id: '/inventory/stock-manager'
+      path: '/inventory/stock-manager'
+      fullPath: '/inventory/stock-manager'
+      preLoaderRoute: typeof InventoryStockManagerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/company': {
+      id: '/settings/company'
+      path: '/settings/company'
+      fullPath: '/settings/company'
+      preLoaderRoute: typeof SettingsCompanyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CustomersRoute: CustomersRoute,
+  ReportsRoute: ReportsRoute,
   CreateDeliveryOrderRoute: CreateDeliveryOrderRoute,
   CreateQuotationRoute: CreateQuotationRoute,
   CreateSalesInvoiceRoute: CreateSalesInvoiceRoute,
@@ -225,6 +327,9 @@ const rootRouteChildren: RootRouteChildren = {
   DocumentsInvoicesRoute: DocumentsInvoicesRoute,
   DocumentsQuotationsRoute: DocumentsQuotationsRoute,
   DocumentsReceiptsRoute: DocumentsReceiptsRoute,
+  InventoryStockManagerRoute: InventoryStockManagerRoute,
+  SettingsCompanyRoute: SettingsCompanyRoute,
+  InventoryIndexRoute: InventoryIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
