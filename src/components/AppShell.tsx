@@ -5,6 +5,7 @@ import {
   ChevronDown, PanelLeftClose, PanelLeft, Bell, Search, Receipt,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Footer } from "@/components/Footer";
 
 type Item = { label: string; to: string };
 type Group = { label: string; icon: React.ComponentType<{ className?: string }>; to?: string; items?: Item[] };
@@ -106,6 +107,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
         <main className="flex-1 p-6 lg:p-8 animate-in fade-in">{children}</main>
+        <Footer />
       </div>
     </div>
   );
