@@ -99,6 +99,8 @@
   to { transform: translateX(-50%); }
 }
 .wave-slide { animation: wave-slide 16s linear infinite; }
+.wave-slide-mid { animation: wave-slide 22s linear infinite reverse; }
+.wave-slide-slow { animation: wave-slide 30s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .wave-slide { animation: none; }
+  .wave-slide, .wave-slide-mid, .wave-slide-slow { animation: none; }
 }
