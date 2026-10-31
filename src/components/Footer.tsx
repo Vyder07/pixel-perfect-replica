@@ -1,6 +1,6 @@
 export function Footer() {
   return (
-    <footer className="relative mt-8 overflow-hidden border-t bg-card">
+    <footer className="relative overflow-hidden bg-card">
       {/* Seamless flowing wave: two full periods per layer, sliding exactly one period per loop */}
       <div className="pointer-events-none relative h-20 w-full overflow-hidden" aria-hidden="true">
         <svg
