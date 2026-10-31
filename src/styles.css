@@ -98,9 +98,7 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-.wave-slow { animation: wave-slide 26s linear infinite; }
-.wave-mid { animation: wave-slide 18s linear infinite; }
-.wave-fast { animation: wave-slide 13s linear infinite; }
+.wave-slide { animation: wave-slide 16s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .wave-slow, .wave-mid, .wave-fast { animation: none; }
+  .wave-slide { animation: none; }
 }
