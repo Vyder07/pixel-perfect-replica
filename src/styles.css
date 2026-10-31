@@ -92,7 +92,7 @@
 
 @utility tabular { font-variant-numeric: tabular-nums; }
 
-/* Footer wave: each layer is drawn twice (two full periods) and slides exactly
+/* Footer wave: it is drawn twice (two full periods) and slides exactly
    one period per loop, so the motion repeats with no visible seam. */
 @keyframes wave-slide {
   from { transform: translateX(0); }
